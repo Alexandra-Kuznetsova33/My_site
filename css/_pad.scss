@@ -1,0 +1,47 @@
+@media (max-width: 1230px) {
+  .center {
+    padding-left: calc(50% - 393px);
+    padding-right: calc(50% - 393px);
+  }
+
+  .for {
+    &__content {
+      gap: 30px;
+    }
+
+    &__item {
+      height: 268px;
+    }
+  }
+
+  .product-content {
+    gap: 30px;
+  }
+
+  .footer {
+    grid-template-columns: 5fr auto;
+
+    &__logo-block {
+      display: none;
+    }
+  }
+
+  /* Настройка положения формы фильтрации */
+  .filtering-form {
+    right: auto;
+    left: -120%;
+  }
+
+  .cart {
+    grid-template-columns: 1fr;
+  }
+
+  .cart__content {
+    grid-column: span 8;
+  }
+
+  .cart__form {
+    grid-column: span 4;
+    margin-top: 32px;
+  }
+}

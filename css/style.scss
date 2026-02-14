@@ -1,0 +1,377 @@
+/*здесь стили и разделы общие для всех страниц*/
+$colorTopText: #ffffff; /*Основной цвет*/
+$colorText: #000000; /*Цвет текста в кнопках и названиях товаров*/
+$colorGrayText: #888888; /*цвет ссылок и описания товаров*/
+$colorBackground: #f7f6f6; /*Цвет фона форм, кнопок и футера*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /*чтобы padding не влиял на высоту*/
+}
+
+body {
+  font-family: 'Montserrat', 'Arial';
+}
+
+.menu-mob {
+  display: none;
+}
+
+a,
+input,
+button,
+select {
+  font-family: 'Montserrat', 'Arial';
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.center {
+  padding-left: calc(50% - 600px);
+  padding-right: calc(50% - 600px);
+}
+
+.header {
+  height: 77px; /*изменяем высоту блока header*/
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.5px solid #ffffffcc;
+
+  &__search {
+    border-radius: 20px;
+    border: 1px solid $colorTopText;
+    background-color: transparent;
+    font-size: 16px;
+    padding: 10px 32px;
+    width: 288px;
+    color: $colorTopText;
+    outline: none;
+
+    &::placeholder {
+      color: $colorTopText;
+    }
+  }
+
+  &__nav-list {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  &__nav-link {
+    color: $colorTopText;
+    font-size: 16px;
+  }
+}
+
+.top {
+  background-image: url(../img/top.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-bottom: 64px;
+}
+
+.top__intro {
+  padding-top: 63px;
+  padding-bottom: 367px;
+  color: $colorTopText;
+  max-width: 792px;
+}
+
+.top-catalog {
+  background-image: url(../img/catalog_intro.png);
+}
+
+.top__intro_catalog {
+  padding-top: 127px;
+  padding-bottom: 110px; /*126px по макету, но т.к. у top-title 
+  уже задано margin 16px, то получается что добавляю только 110px*/
+}
+
+.top-cart {
+  height: 400px;
+  background-image: url(../img/cart_intro.png);
+}
+
+.top__intro_cart {
+  padding-top: 127px;
+  padding-bottom: 110px; /*126px по макету, но т.к. у top-title 
+  уже задано margin 16px, то получается что добавляю только 110px*/
+}
+
+.top__title {
+  font-weight: 600;
+  font-size: 64px;
+  margin-bottom: 16px;
+  line-height: 70px;
+}
+
+.top__subtitle {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.top__catalog-link {
+  font-size: 16px;
+  color: $colorTopText;
+  text-decoration: underline;
+}
+
+.top__catalog-link:hover {
+  color: $colorGrayText;
+  text-decoration: none;
+  transition: background-color 1s, color 1s, border-color 1s;
+}
+
+/*раздел МЕБЕЛЬ ДЛЯ*/
+
+.for {
+  &__title {
+    font-weight: 600;
+    font-size: 48px;
+  }
+
+  &__content {
+    margin-top: 32px;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  &__item {
+    height: 415px;
+    grid-column: span 4;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 34px;
+    line-height: 41px;
+    color: $colorTopText;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  &__item_big {
+    grid-column: span 6;
+  }
+  &__item_1 {
+    background-image: url(../img/for-1.jpg);
+  }
+  &__item_2 {
+    background-image: url(../img/for-2.jpg);
+  }
+  &__item_3 {
+    background-image: url(../img/for-3.jpg);
+  }
+  &__item_4 {
+    background-image: url(../img/for-4.jpg);
+  }
+  &__item_5 {
+    background-image: url(../img/for-5.jpg);
+  }
+}
+
+.product-box {
+  margin-top: 64px;
+}
+.product-box_catalog {
+  margin-top: 36px;
+}
+
+.product-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 32px;
+}
+
+.product {
+  width: 378px;
+  position: relative;
+
+  &__buttons {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 21px;
+    opacity: 0;
+    transition: visibility 0.3s, opacity 0.5s;
+    z-index: 10;
+  }
+
+  &:hover &__buttons {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.product-box__title {
+  font-weight: 600;
+  font-size: 48px;
+  color: $colorText;
+  margin-bottom: 32px;
+}
+
+.product__image {
+  margin-bottom: 10px;
+  display: block;
+  width: 100%;
+}
+
+.product__title, .cart__product-title {
+  font-weight: 500;
+  font-size: 24px;
+  color: $colorText;
+  margin-bottom: 8px;
+}
+
+.product__description, .cart__product-description {
+  font-size: 14px;
+  line-height: 100%;
+  color: $colorGrayText;
+  margin-bottom: 12px;
+}
+
+.cart-nomargin {
+  margin: 0;
+}
+
+.product__box-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.product__price {
+  font-weight: 500;
+  font-size: 24px;
+  color: #050505;
+}
+
+.product__old-price {
+  text-decoration-line: line-through;
+  color: $colorGrayText;
+}
+
+/*раздел перейти в каталог*/
+.link-box {
+  margin: 32px 0 64px;
+}
+
+.link-box__catalog-link {
+  font-size: 16px;
+  color: $colorText;
+  text-decoration: underline;
+}
+
+.link-box__catalog-link:hover {
+  color: $colorGrayText;
+  text-decoration: none;
+  transition: background-color 1s, color 1s, border-color 1s;
+}
+
+.footer {
+  background-color: $colorBackground;
+  padding-top: 32px;
+  padding-bottom: 55px;
+  display: grid;
+  grid-template-columns: 4fr 5fr auto;
+  align-items: flex-start;
+  width: 100%;
+
+  &__info {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+
+  &__section-title {
+    font-size: 24px;
+    color: $colorText;
+    font-weight: 500;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__link {
+    font-size: 14px;
+    color: $colorGrayText;
+  }
+
+  &__icons {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__link-icons:hover {
+    -webkit-filter: brightness(0) saturate(100%);
+    filter: brightness(0) saturate(100%);
+    transition: filter 1s;
+  }
+
+  &__form {
+    width: 260px;
+
+    &-text {
+      font-size: 12px;
+      color: $colorText;
+      margin-bottom: 16px;
+    }
+
+    &-email {
+      background: $colorTopText;
+      border: 1px solid #c4c4c4;
+      border-radius: 16px;
+      font-size: 12px;
+      color: #c4c4c4;
+      padding: 12px 17px;
+      width: 100%;
+      margin-bottom: 8px;
+      height: 40px;
+      outline: none;
+
+      &::placeholder {
+        color: #c4c4c4;
+      }
+    }
+    &-btn {
+      background: #ded7d769;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 85px;
+      width: 100%;
+      height: 40px;
+      font-size: 12px;
+      color: $colorText;
+      cursor: pointer;
+
+      &:hover {
+        background: $colorText;
+        color: $colorTopText;
+        transition: background-color 1s, color 1s;
+      }
+    }
+  }
+}
+
+@import 'catalog';
+@import 'cart';
+@import 'pad';
+@import 'mobile';
+
+
+
+

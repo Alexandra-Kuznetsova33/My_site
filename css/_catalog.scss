@@ -1,0 +1,387 @@
+/*Здесь всё что касается только стр. каталога*/
+$colorTopText: #ffffff; /*Основной цвет*/
+$colorText: #000000; /*Цвет текста в кнопках и названиях товаров*/
+$colorGrayText: #888888; /*цвет ссылок и описания товаров*/
+$colorBackground: #f7f6f6; /*Цвет фона форм, кнопок и футера*/
+
+/*отображение пути на стр каталога и фильтра*/
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.path {
+  font-size: 16px;
+
+  &__link {
+    color: #000;
+  }
+}
+
+.current-page {
+  text-decoration: underline !important; /*всегда подчеркнута ссылка страницы, если в данный момент я на ней нахожусь*/
+}
+
+.control {
+  display: flex;
+  gap: 10px;
+
+  &__sorting {
+    appearance: none;
+    background-color: $colorTopText;
+    border: 1px solid #c4c4c4;
+    padding: 10px 54px 10px 23px;
+    font-size: 16px;
+    min-height: 40px;
+    text-align: start;
+    max-width: 227px;
+    width: 100%;
+    border-radius: 20px;
+    background-image: url(../img/strelka.png);
+    background-position: right 22px center;
+    background-size: 20px 11px;
+    background-repeat: no-repeat;
+    outline: none;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $colorGrayText;
+      color: $colorTopText;
+      text-decoration: none;
+      transition: background-color 1s, color 1s, border-color 1s;
+    }
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.filter-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.filtering-form {
+  display: none; /* Скрываем форму по умолчанию */
+  top: calc(100% + 14px);
+  right: 0;
+  flex-direction: column;
+  align-items: start;
+  gap: 36px;
+  position: absolute;
+  padding: 40px 48px;
+  background-color: #fff;
+  box-shadow: 0px 4px 67px -12px rgba(0, 0, 0, 0.32);
+  z-index: 10;
+
+  &__content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 32px 65px;
+    max-height: 548px;
+    min-width: 540px;
+  }
+
+  &__fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    border: none;
+  }
+
+  &__fieldset--type {
+    padding-right: 40px;
+  }
+
+  &__legend {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  &__button {
+    border: 1px solid #000;
+    border-radius: 20px;
+    min-height: 40px;
+    font: inherit;
+    padding: 10px 23px;
+    cursor: pointer;
+    background-color: #fff;
+    align-self: flex-end;
+    max-width: 190px;
+    width: 100%;
+
+    &:hover {
+      background-color: $colorGrayText;
+      color: $colorTopText;
+      text-decoration: none;
+      transition: background-color 1s, color 1s, border-color 1s;
+    }
+  }
+}
+
+/* Когда чекбокс включен, показываем форму */
+#toggle-filter:checked ~ .filtering-form {
+  display: flex;
+}
+
+.filter-button {
+  appearance: none;
+  background-color: $colorTopText;
+  border: 1px solid #c4c4c4;
+  padding: 10px 54px 10px 23px;
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 40px;
+  text-align: start;
+  max-width: 182px;
+  width: 100%;
+  border-radius: 20px;
+  background-image: url(../img/strelka.png);
+  background-position: right 22px center;
+  background-size: 20px 11px;
+  background-repeat: no-repeat;
+  outline: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $colorGrayText;
+    color: $colorTopText;
+    text-decoration: none;
+    transition: background-color 1s, color 1s, border-color 1s;
+  }
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__input {
+    display: none;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding-left: 30px;
+    font-size: 14px;
+
+    &::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border: 1px solid #888888;
+      border-radius: 50%;
+      position: absolute;
+      left: 0;
+      background-color: #fff;
+    }
+  }
+  &__input:checked + &__label::before {
+    border-color: #000;
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L7.5 0.5' stroke='black'/%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+
+.range {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__input {
+    width: 190px;
+    height: 10px;
+    overflow: hidden;
+    outline: none;
+  }
+  &__input,
+  &__input::-webkit-slider-runnable-track,
+  &__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    background: none;
+  }
+  &__input::-webkit-slider-runnable-track {
+    width: 200px;
+    height: 1px;
+    background: #000;
+  }
+
+  &__input:nth-child(2)::-webkit-slider-runnable-track {
+    background: none;
+  }
+
+  &__input::-webkit-slider-thumb {
+    position: relative;
+    height: 8px;
+    width: 8px;
+    margin-top: -4px;
+    background: #000;
+    border: 1px solid #000;
+    border-radius: 25px;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  &__input::-webkit-slider-thumb:active {
+    cursor: grabbing;
+  }
+
+  &__input:nth-child(1)::-webkit-slider-thumb {
+    z-index: 2;
+  }
+
+  &__slider {
+    font-family: sans-serif;
+    font-size: 14px;
+    position: relative;
+    height: 20px;
+    width: 210px;
+    display: inline-block;
+    margin-top: -5px;
+  }
+
+  &__slider input {
+    position: absolute;
+  }
+
+  &__label {
+    font-size: 14px;
+  }
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 190px;
+  gap: 14px;
+
+  &__checkbox {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__input {
+    display: none;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding-left: 30px;
+    font-size: 14px;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #888888;
+      position: absolute;
+      left: 0;
+      background-color: #fff;
+    }
+  }
+
+  &__input:checked + &__label::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L9 1' stroke='black'/%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    background-position: center;
+    border-color: #000;
+  }
+
+  &__label--white::before {
+    background-color: #fff;
+    border-color: #888888;
+  }
+
+  &__label--black::before {
+    background-color: #000;
+    border-color: #000;
+  }
+
+  &__label--gray::before {
+    background-color: #737373;
+    border-color: #737373;
+  }
+
+  &__label--red::before {
+    background-color: #ff0000;
+    border-color: #ff0000;
+  }
+
+  &__label--orange::before {
+    background-color: #ff7a41;
+    border-color: #ff7a41;
+  }
+
+  &__label--yellow::before {
+    background-color: #f2cb01;
+    border-color: #f2cb01;
+  }
+
+  &__label--green::before {
+    background-color: #00bf2a;
+    border-color: #00bf2a;
+  }
+
+  &__label--teal::before {
+    background-color: #1ccc97;
+    border-color: #1ccc97;
+  }
+
+  &__label--light-blue::before {
+    background-color: #009fe3;
+    border-color: #009fe3;
+  }
+
+  &__label--blue::before {
+    background-color: #000af8;
+    border-color: #000af8;
+  }
+
+  &__label--purple::before {
+    background-color: #6710d6;
+    border-color: #6710d6;
+  }
+
+  &__label--violet::before {
+    background-color: #9d0db5;
+    border-color: #9d0db5;
+  }
+
+  &__label--lavender::before {
+    background-color: #d89aff;
+    border-color: #d89aff;
+  }
+
+  &__label--pink::before {
+    background-color: #ff65a6;
+    border-color: #ff65a6;
+  }
+
+  &__input:checked + &__label--black::before,
+  &__input:checked + &__label--blue::before,
+  &__input:checked + &__label--purple::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L9 1' stroke='white'/%3E%3C/svg%3E%0A");
+  }
+}
