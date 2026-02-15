@@ -1,13 +1,9 @@
 @charset "UTF-8";
-/*здесь стили и разделы общие для всех страниц*/
-/*Основной цвет*/
-/*Цвет текста в кнопках и названиях товаров*/
-/*цвет ссылок и описания товаров*/
-/*Цвет фона форм, кнопок и футера*/
+
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /*чтобы padding не влиял на высоту*/
+  box-sizing: border-box; 
 }
 
 body {
@@ -39,7 +35,7 @@ a:hover {
 }
 
 .header {
-  height: 77px; /*изменяем высоту блока header*/
+  height: 77px; 
   display: flex;
   flex-wrap: wrap;
   align-content: center;
@@ -94,8 +90,7 @@ a:hover {
 
 .top__intro_catalog {
   padding-top: 127px;
-  padding-bottom: 110px; /*126px по макету, но т.к. у top-title 
-уже задано margin 16px, то получается что добавляю только 110px*/
+  padding-bottom: 110px; 
 }
 
 .top-cart {
@@ -105,8 +100,7 @@ a:hover {
 
 .top__intro_cart {
   padding-top: 127px;
-  padding-bottom: 110px; /*126px по макету, но т.к. у top-title 
-уже задано margin 16px, то получается что добавляю только 110px*/
+  padding-bottom: 110px; 
 }
 
 .top__title {
@@ -256,7 +250,7 @@ a:hover {
   color: #888888;
 }
 
-/*раздел перейти в каталог*/
+
 .link-box {
   margin: 32px 0 64px;
 }
@@ -351,12 +345,7 @@ a:hover {
   transition: background-color 1s, color 1s;
 }
 
-/*Здесь всё что касается только стр. каталога*/
-/*Основной цвет*/
-/*Цвет текста в кнопках и названиях товаров*/
-/*цвет ссылок и описания товаров*/
-/*Цвет фона форм, кнопок и футера*/
-/*отображение пути на стр каталога и фильтра*/
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -371,7 +360,7 @@ a:hover {
 }
 
 .current-page {
-  text-decoration: underline !important; /*всегда подчеркнута ссылка страницы, если в данный момент я на ней нахожусь*/
+  text-decoration: underline !important; 
 }
 
 .control {
@@ -697,11 +686,7 @@ a:hover {
   background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L9 1' stroke='white'/%3E%3C/svg%3E%0A");
 }
 
-/*Интро страницы корзины*/
-/*Цвет текста в кнопках и названиях товаров*/
-/*цвет ссылок и описания товаров*/
-/*Цвет фона форм, кнопок и футера*/
-/*основная часть корзины*/
+
 .cart {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -850,7 +835,7 @@ a:hover {
   align-items: center;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.37); /* Я решила сделать эффект-имитацию физического нажатия кнопки. Поэтому сразу добавила базовую тень для объёма */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.37); 
   animation: pressEffect 1s ease-in-out 4;
 }
 .cart__btn-form:hover {
