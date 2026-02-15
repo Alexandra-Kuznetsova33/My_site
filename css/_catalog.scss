@@ -1,10 +1,10 @@
-/*Здесь всё что касается только стр. каталога*/
+
 $colorTopText: #ffffff; /*Основной цвет*/
 $colorText: #000000; /*Цвет текста в кнопках и названиях товаров*/
 $colorGrayText: #888888; /*цвет ссылок и описания товаров*/
 $colorBackground: #f7f6f6; /*Цвет фона форм, кнопок и футера*/
 
-/*отображение пути на стр каталога и фильтра*/
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -20,7 +20,7 @@ $colorBackground: #f7f6f6; /*Цвет фона форм, кнопок и фут�
 }
 
 .current-page {
-  text-decoration: underline !important; /*всегда подчеркнута ссылка страницы, если в данный момент я на ней нахожусь*/
+  text-decoration: underline !important; 
 }
 
 .control {
@@ -127,7 +127,7 @@ $colorBackground: #f7f6f6; /*Цвет фона форм, кнопок и фут�
   }
 }
 
-/* Когда чекбокс включен, показываем форму */
+
 #toggle-filter:checked ~ .filtering-form {
   display: flex;
 }

@@ -165,7 +165,7 @@ $colorBackground: #f7f6f6; /*Цвет фона форм, кнопок и фут�
     align-items: center;
     cursor: pointer;
     outline: none;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.37); /* Я решила сделать эффект-имитацию физического нажатия кнопки. Поэтому сразу добавила базовую тень для объёма */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.37); 
     animation: pressEffect 1s ease-in-out 4;
     &:hover {
       background: $colorText;
